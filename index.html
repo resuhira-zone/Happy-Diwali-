@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERA PYAARA BACCHA 💖 | Happy Diwali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ffd700;
+            --secondary: #ff6b6b;
+            --accent: #ff69b4;
+            --dark: #1a1a2e;
+            --darker: #0f0f1f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark), #16213e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Elements */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        .lantern {
+            position: fixed;
+            font-size: 30px;
+            z-index: -1;
+            animation: floatLantern 15s infinite linear;
+            opacity: 0.7;
+        }
+
+        /* Header Styles */
+        .container {
+            max-width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            padding: 30px 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 25px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .title {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Love Message */
+        .love-message {
+            background: rgba(255, 105, 180, 0.15);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .love-message:hover {
+            transform: translateY(-5px);
+        }
+
+        .love-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .message-text {
+            font-size: 1.4em;
+            line-height: 1.7;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Diya Section */
+        .diya-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(139, 69, 19, 0.25);
+            border-radius: 25px;
+            border: 2px solid #8b4513;
+            box-shadow: 0 0 20px rgba(139, 69, 19, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diya-container {
+            position: relative;
+            display: inline-block;
+            margin: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .diya-container:hover {
+            transform: scale(1.08);
+        }
+
+        .diya {
+            font-size: 140px;
+            filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .diya-lit {
+            animation: flame 1.5s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 25px #ff4500);
+        }
+
+        .diya-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .diya-lit ~ .diya-light {
+            opacity: 1;
+        }
+
+        .diya-text {
+            margin-top: 15px;
+            font-size: 1.3em;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Fireworks Section */
+        .fireworks-section {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(106, 90, 205, 0.2);
+            border-radius: 25px;
+            border: 2px solid #6a5acd;
+            box-shadow: 0 0 25px rgba(106, 90, 205, 0.3);
+        }
+
+        .fireworks-btn {
+            background: linear-gradient(45deg, var(--secondary), var(--primary), var(--secondary));
+            color: #000;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 12px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fireworks-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .fireworks-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--primary);
+        }
+
+        .fireworks-btn:hover::before {
+            left: 100%;
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 25px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) rotate(3deg);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .photo i {
+            font-size: 50px;
+            opacity: 0.8;
+        }
+
+        /* Memory Section */
+        .memory-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(106, 90, 205, 0.25);
+            border-radius: 25px;
+            border: 2px solid #6a5acd;
+            box-shadow: 0 0 25px rgba(106, 90, 205, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path d="M50,5 L60,40 L95,40 L65,60 L75,95 L50,75 L25,95 L35,60 L5,40 L40,40 Z" fill="white"/></svg>');
+            z-index: 0;
+        }
+
+        .memory-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #e6e6fa;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .memory-date {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2em;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Floating Elements */
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            animation: float 8s ease-in-out infinite;
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            background: rgba(255, 215, 0, 0.9);
+            color: #000;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Animations */
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            }
+            100% {
+                text-shadow: 0 0 30px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 107, 107, 0.6);
+            }
+        }
+
+        @keyframes flame {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.15) rotate(3deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            33% { transform: translateY(-20px) rotate(120deg) scale(1.1); }
+            66% { transform: translateY(-10px) rotate(240deg) scale(0.9); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes floatLantern {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title { font-size: 2.3em; }
+            .diya { font-size: 100px; }
+            .message-text { font-size: 1.2em; }
+            .photo-frame { width: 150px; height: 150px; }
+            .countdown-box { min-width: 70px; padding: 15px; }
+            .countdown-value { font-size: 2em; }
+        }
+
+        @media (max-width: 480px) {
+            .title { font-size: 1.8em; }
+            .diya { font-size: 80px; }
+            .fireworks-btn { padding: 12px 24px; font-size: 1.1em; }
+            .photo-frame { width: 120px; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="stars" id="stars"></div>
+    <div id="lanterns"></div>
+    
+    <!-- Floating Hearts -->
+    <div id="hearts"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">💖 Mera Pyara Baccha 🫂 💖</h1>
+            <p class="subtitle">This Diwali, you're the brightest light in my life...</p>
+        </div>
+
+        <!-- Love Message -->
+        <div class="love-message">
+            <p class="message-text">
+                "प्रत्येक दिवाली मेरी जिंदगी में नई रोशनी लाती है,<br>
+                पर इस बार रोशनी तु है, रश्मि...<br>
+                टी बिना मेरी दुनिया अधूरी है,<br>
+                और तेरे साथ हर पल दिवाली जैसा है! 💝"
+            </p>
+        </div>
+
+        <!-- Diya Section -->
+        <div class="diya-section">
+            <h2>🪔 Light Our Love Diya 🪔</h2>
+            <div class="diya-container" onclick="lightDiya()">
+                <div class="diya" id="mainDiya">🪔</div>
+                <div class="diya-light"></div>
+                <div class="diya-text" id="diyaText">Click to Light Our Love</div>
+            </div>
+        </div>
+
+        <!-- Fireworks Section -->
+        <div class="fireworks-section">
+            <h2>🎇 Our Love Fireworks 🎇</h2>
+            <button class="fireworks-btn" onclick="launchFireworks()">
+                <i class="fas fa-fire"></i> Launch Fireworks
+            </button>
+            <button class="fireworks-btn" onclick="createHeartFirework()">
+                <i class="fas fa-heart"></i> Heart Fireworks
+            </button>
+            <button class="fireworks-btn" onclick="createNameFirework()">
+                <i class="fas fa-signature"></i> Rashmi Fireworks
+            </button>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="gallery-section">
+            <h2>📸 Our Virtual Memories 📸</h2>
+            <p style="margin: 15px 0; color: #ffa500;">(Click on frames to reveal special messages)</p>
+            <div class="gallery-container">
+                <div class="photo-frame" onclick="showMemory(1)">
+                    <div class="photo">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="photo-frame" onclick="showMemory(2)">
+                    <div class="photo">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="photo-frame" onclick="showMemory(3)">
+                    <div class="photo">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+                <div class="photo-frame" onclick="showMemory(4)">
+                    <div class="photo">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Memory Section -->
+        <div class="memory-section">
+            <h2>💫 Our Eternal Bond 💫</h2>
+            <p class="memory-text">
+                "हर दिन तेरे साथ एक नया memory है, रश्मि...<br>
+                <span class="memory-date">This Diwali, I promise to make every moment with you magical.</span><br>
+                You're not just my love, you're my inspiration, my strength, and my forever... 🌟"
+            </p>
+        </div>
+    </div>
+
+    <!-- Fireworks Container -->
+    <div class="fireworks-container" id="fireworksContainer"></div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="music-btn" onclick="toggleMusic()">🎵</button>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-diwali-117.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Global variables
+        let isDiyaLit = false;
+        let audioPlaying = false;
+        let specialDate = new Date();
+        specialDate.setDate(specialDate.getDate() + 30); // 30 days from now
+
+        // Initialize background elements
+        function initBackground() {
+            createStars();
+            createLanterns();
+            createHearts();
+        }
+
+        // Create stars for background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating lanterns
+        function createLanterns() {
+            const lanternsContainer = document.getElementById('lanterns');
+            const lanterns = ['🏮', '🎐', '🔮', '💡'];
+            
+            for (let i = 0; i < 8; i++) {
+                const lantern = document.createElement('div');
+                lantern.className = 'lantern';
+                lantern.innerHTML = lanterns[Math.floor(Math.random() * lanterns.length)];
+                lantern.style.left = Math.random() * 100 + 'vw';
+                lantern.style.fontSize = (20 + Math.random() * 30) + 'px';
+                lantern.style.animationDelay = Math.random() * 15 + 's';
+                lantern.style.animationDuration = (15 + Math.random() * 20) + 's';
+                lanternsContainer.appendChild(lantern);
+            }
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 8 + 's';
+                    heartsContainer.appendChild(heart);
+                }, i * 500);
+            }
+        }
+
+        // Diya Lighting Function
+        function lightDiya() {
+            const diya = document.getElementById('mainDiya');
+            const diyaText = document.getElementById('diyaText');
+            
+            if (!isDiyaLit) {
+                diya.classList.add('diya-lit');
+                diyaText.innerHTML = "🪔 Our Love is Eternal! 💝<br>Hira + Rashmi = Forever";
+                isDiyaLit = true;
+                
+                // Show special message
+                setTimeout(() => {
+                    showMessage("रश्मि, तु मेरी ज़िन्दगी की सबसे खूबसूरत रोशनी हेई! 💝");
+                }, 1000);
+                
+                // Launch some fireworks
+                launchFireworks();
+            } else {
+                diya.classList.remove('diya-lit');
+                diyaText.innerHTML = "Click to Rekindle Our Love";
+                isDiyaLit = false;
+            }
+        }
+
+        // Fireworks Functions
+        function launchFireworks() {
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#ff0000', '#ffd700', '#00ff00', '#0000ff', '#ff00ff', '#ffffff'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight,
+                        colors[Math.floor(Math.random() * colors.length)]
+                    );
+                }, i * 100);
+            }
+        }
+
+        function createFirework(x, y, color) {
+            const container = document.getElementById('fireworksContainer');
+            const particles = 40;
+            
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.backgroundColor = color;
+                firework.style.boxShadow = `0 0 10px ${color}`;
+                
+                container.appendChild(firework);
+                
+                // Animate firework
+                const angle = (Math.PI * 2 * i) / particles;
+                const velocity = 2 + Math.random() * 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let posX = x;
+                let posY = y;
+                let opacity = 1;
+                const size = 3 + Math.random() * 4;
+                firework.style.width = size + 'px';
+                firework.style.height = size + 'px';
+                
+                const animate = () => {
+                    posX += vx;
+                    posY += vy;
+                    opacity -= 0.02;
+                    
+                    firework.style.left = posX + 'px';
+                    firework.style.top = posY + 'px';
+                    firework.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        if (container.contains(firework)) {
+                            container.removeChild(firework);
+                        }
+                    }
+                };
+                
+                animate();
+            }
+        }
+
+        function createHeartFirework() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const heartColor = '#ff69b4';
+            
+            for (let t = 0; t < Math.PI * 2; t += 0.05) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                
+                createFirework(
+                    centerX + x * 3,
+                    centerY + y * 3,
+                    heartColor
+                );
+            }
+            
+            // Show love message
+            showMessage("💖 I Love You Rashmi 💖");
+        }
+
+        function createNameFirework() {
+            const name = "RASHMI";
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const colors = ['#ff0000', '#ffd700', '#00ff00', '#0000ff', '#ff00ff'];
+            
+            for (let i = 0; i < name.length; i++) {
+                setTimeout(() => {
+                    const char = name[i];
+                    const x = centerX - 100 + (i * 35);
+                    const y = centerY;
+                    
+                    // Create multiple particles for each character
+                    for (let j = 0; j < 15; j++) {
+                        setTimeout(() => {
+                            createFirework(
+                                x + (Math.random() * 30 - 15),
+                                y + (Math.random() * 30 - 15),
+                                colors[Math.floor(Math.random() * colors.length)]
+                            );
+                        }, j * 50);
+                    }
+                }, i * 300);
+            }
+            
+            showMessage(" 💝 रश्मि, तु मेरी दुनिया हे 💝");
+        }
+
+        // Memory Gallery Functions
+        function showMemory(id) {
+            const messages = [
+                "तेरी यादें मेरे दिल की धड़कन हैं... 💓",
+                "तेरी मुस्कान मेरे लिए सबसे कीमती उपहार है... ✨",
+                "तेरे साथ मेरी सबसे बड़ी ताकत है... 🌙",
+                "तु मेरे जीवन की सबसे चमकती रत्न हे... 💎"
+            ];
+            
+            showMessage(messages[id-1]);
+            
+            // Add sparkle effect to the clicked frame
+            const frame = event.currentTarget;
+            frame.style.boxShadow = '0 0 30px gold';
+            setTimeout(() => {
+                frame.style.boxShadow = '';
+            }, 2000);
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = specialDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.querySelector('.countdown-container').innerHTML = 
+                    '<div style="font-size: 1.5em; color: gold;">🎉 Happy Special Day, Rashmi! 🎉</div>';
+            }
+        }
+
+        // Message Display Function
+        function showMessage(text) {
+            // Remove existing message if any
+            const existingMessage = document.querySelector('.floating-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const message = document.createElement('div');
+            message.innerHTML = text;
+            message.style.position = 'fixed';
+            message.style.top = '50%';
+            message.style.left = '50%';
+            message.style.transform = 'translate(-50%, -50%)';
+            message.style.fontSize = '2em';
+            message.style.color = '#ff69b4';
+            message.style.textShadow = '0 0 20px #ff69b4';
+            message.style.zIndex = '1001';
+            message.style.padding = '20px 30px';
+            message.style.background = 'rgba(0, 0, 0, 0.7)';
+            message.style.borderRadius = '15px';
+            message.style.backdropFilter = 'blur(5px)';
+            message.style.border = '2px solid #ff69b4';
+            message.style.textAlign = 'center';
+            message.className = 'floating-message';
+            
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                if (document.body.contains(message)) {
+                    document.body.removeChild(message);
+                }
+            }, 3000);
+        }
+
+        // Music Functions
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const button = event.target;
+            
+            if (audioPlaying) {
+                music.pause();
+                button.innerHTML = '🎵';
+                audioPlaying = false;
+            } else {
+                music.play().catch(e => {
+                    console.log('Audio play failed:', e);
+                    alert('Please interact with the page first to enable audio');
+                });
+                button.innerHTML = '🔊';
+                audioPlaying = true;
+            }
+        }
+
+        // Initialize everything when page loads
+        window.onload = function() {
+            initBackground();
+            
+            // Start countdown timer
+            updateCountdown();
+            const countdownTimer = setInterval(updateCountdown, 1000);
+            
+            // Auto-start some effects
+            setTimeout(launchFireworks, 1000);
+            setTimeout(createHearts, 2000);
+            
+            // Enable audio after user interaction
+            document.addEventListener('click', function initAudio() {
+                const music = document.getElementById('bgMusic');
+                music.volume = 0.7;
+                document.removeEventListener('click', initAudio);
+            });
+        };
+
+        // Handle window resize
+        window.onresize = function() {
+            document.querySelectorAll('.floating-heart, .lantern').forEach(el => {
+                el.remove();
+            });
+            createHearts();
+            createLanterns();
+        };
+    </script>
+</body>
+</html>
